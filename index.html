@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>花·霖 | 高级花艺订制</title>
+  <meta name="description" content="花·霖 高级花店单页面网站，提供花束、宴会、空间花艺与订阅服务。">
+  <style>
+    :root {
+      --ink: #221918;
+      --muted: #756966;
+      --paper: #fbf7f1;
+      --porcelain: #fffdf9;
+      --rose: #b86f76;
+      --wine: #6f2634;
+      --moss: #68785d;
+      --sage: #d8dfd0;
+      --gold: #c5a05a;
+      --line: rgba(34, 25, 24, .13);
+      --shadow: 0 24px 70px rgba(61, 39, 35, .14);
+      --radius: 8px;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 253, 249, .86), rgba(251, 247, 241, .98) 40%),
+        var(--paper);
+      color: var(--ink);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, calc(100% - 28px));
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, .56);
+      border-radius: 999px;
+      background: rgba(255, 253, 249, .74);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 52px rgba(56, 38, 36, .1);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(111, 38, 52, .25);
+      border-radius: 50%;
+      color: var(--wine);
+      background: #fff8f2;
+      font-size: 1.1rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      color: #5f5350;
+      font-size: .88rem;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3px;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: right;
+      background: var(--wine);
+      transition: transform .28s ease;
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button,
+    .menu-button {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .55);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+
+    .icon-button:hover,
+    .menu-button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(111, 38, 52, .28);
+      background: #fff;
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .cta,
+    .ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: .92rem;
+      white-space: nowrap;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .cta {
+      color: #fffaf6;
+      background: linear-gradient(135deg, var(--wine), #9f5360);
+      box-shadow: 0 16px 36px rgba(111, 38, 52, .24);
+    }
+
+    .cta:hover,
+    .ghost:hover {
+      transform: translateY(-2px);
+    }
+
+    .ghost {
+      color: var(--wine);
+      background: rgba(255, 253, 249, .7);
+      border-color: rgba(111, 38, 52, .2);
+    }
+
+    .hero {
+      min-height: 94svh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      padding: 118px 0 54px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(251, 247, 241, .96) 0%, rgba(251, 247, 241, .73) 37%, rgba(251, 247, 241, .05) 74%),
+        linear-gradient(180deg, rgba(34, 25, 24, .1), rgba(34, 25, 24, .04) 52%, rgba(251, 247, 241, .96) 100%),
+        url("assets/floral-atelier-hero.png") center right / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 130px;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent, var(--paper));
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 650px) 1fr;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--wine);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      font-size: clamp(3.2rem, 8vw, 7.9rem);
+      line-height: .92;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin: 26px 0 0;
+      color: #504642;
+      font-size: clamp(1rem, 1.6vw, 1.18rem);
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .hero-panel {
+      justify-self: end;
+      width: min(100%, 340px);
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, .64);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 249, .72);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel strong {
+      display: block;
+      margin-bottom: 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 88px;
+      padding: 14px;
+      border: 1px solid rgba(34, 25, 24, .09);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .45);
+    }
+
+    .metric b {
+      display: block;
+      color: var(--wine);
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 560px) minmax(260px, 430px);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1;
+    }
+
+    .section-head p,
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .collections {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .collection-card {
+      min-height: 420px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--porcelain);
+      box-shadow: 0 12px 34px rgba(61, 39, 35, .08);
+    }
+
+    .collection-image {
+      height: 218px;
+      overflow: hidden;
+      background: #efe8df;
+    }
+
+    .collection-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .collection-card:hover .collection-image img {
+      transform: scale(1.045);
+    }
+
+    .collection-content {
+      padding: 22px;
+    }
+
+    .collection-content small {
+      display: block;
+      color: var(--wine);
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .collection-content h3 {
+      margin-top: 10px;
+      font-size: 1.65rem;
+    }
+
+    .collection-content p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: .94rem;
+    }
+
+    .atelier {
+      background: #f5efe6;
+      border-top: 1px solid rgba(34, 25, 24, .08);
+      border-bottom: 1px solid rgba(34, 25, 24, .08);
+    }
+
+    .atelier-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .studio-frame {
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(34, 25, 24, .04), rgba(34, 25, 24, .18)),
+        url("assets/floral-atelier-hero.png") center / cover no-repeat;
+      box-shadow: var(--shadow);
+    }
+
+    .studio-frame::after {
+      content: "花·霖";
+      position: absolute;
+      left: 24px;
+      bottom: 22px;
+      color: rgba(255, 253, 249, .88);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 3.8rem);
+    }
+
+    .atelier-copy h2 {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: 1.03;
+    }
+
+    .atelier-copy .lede {
+      margin-top: 24px;
+      max-width: 580px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .feature {
+      padding: 18px;
+      border: 1px solid rgba(34, 25, 24, .1);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 249, .55);
+    }
+
+    .feature b {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .feature span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .9rem;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      min-height: 260px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--porcelain);
+      box-shadow: 0 12px 30px rgba(61, 39, 35, .06);
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 46px;
+      border-radius: 50%;
+      background: #efe1d5;
+      color: var(--wine);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+    }
+
+    .step h3 {
+      font-size: 1.6rem;
+    }
+
+    .step p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .shop-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 390px);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .carousel {
+      position: relative;
+      min-height: 560px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #2a201f;
+    }
+
+    .carousel-track,
+    .carousel-slide {
+      height: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      transform: translateX(0);
+      transition: transform .65s cubic-bezier(.22, .61, .36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+      display: grid;
+      align-content: end;
+      padding: clamp(24px, 4vw, 44px);
+      color: #fffaf6;
+      isolation: isolate;
+    }
+
+    .carousel-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: var(--slide-image) center / cover no-repeat;
+      transform: scale(1.01);
+    }
+
+    .carousel-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(34, 25, 24, .68), rgba(34, 25, 24, .18) 62%, rgba(34, 25, 24, .08)),
+        linear-gradient(180deg, rgba(34, 25, 24, .02), rgba(34, 25, 24, .72));
+    }
+
+    .carousel-slide small {
+      display: inline-flex;
+      margin-bottom: 18px;
+      color: rgba(255, 250, 246, .78);
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .carousel-slide h3 {
+      max-width: 680px;
+      font-size: clamp(2.5rem, 6vw, 5.7rem);
+      line-height: .95;
+    }
+
+    .carousel-slide p {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: rgba(255, 250, 246, .82);
+      line-height: 1.75;
+      font-size: clamp(1rem, 1.6vw, 1.14rem);
+    }
+
+    .carousel-controls {
+      position: absolute;
+      left: clamp(20px, 4vw, 38px);
+      right: clamp(20px, 4vw, 38px);
+      bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .carousel-arrows {
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .carousel-button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 250, 246, .42);
+      border-radius: 50%;
+      background: rgba(255, 253, 249, .12);
+      color: #fffaf6;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform .25s ease, background .25s ease;
+    }
+
+    .carousel-button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 253, 249, .2);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .carousel-dot {
+      width: 34px;
+      height: 3px;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(255, 250, 246, .36);
+      cursor: pointer;
+    }
+
+    .carousel-dot.active {
+      background: #fffaf6;
+    }
+
+    .gallery-copy {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      padding: clamp(24px, 4vw, 40px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--porcelain);
+    }
+
+    .gallery-copy h2 {
+      font-size: clamp(2.1rem, 4.6vw, 4rem);
+      line-height: 1.02;
+    }
+
+    .gallery-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.82;
+    }
+
+    .gallery-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .gallery-points span {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #4b403d;
+      font-weight: 700;
+    }
+
+    .gallery-points span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--wine);
+    }
+
+    .location-section {
+      padding-top: 0;
+    }
+
+    .location-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--porcelain);
+      box-shadow: var(--shadow);
+    }
+
+    .location-visual {
+      min-height: 500px;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(34, 25, 24, .02), rgba(34, 25, 24, .08)),
+        url("assets/shop-location-map.png") center / cover no-repeat;
+    }
+
+    .location-pin {
+      position: absolute;
+      right: 12%;
+      bottom: 14%;
+      max-width: min(360px, 76%);
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, .58);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 249, .86);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 44px rgba(34, 25, 24, .16);
+    }
+
+    .location-pin b {
+      display: block;
+      color: var(--wine);
+      font-size: 1.06rem;
+    }
+
+    .location-pin span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: .92rem;
+    }
+
+    .location-info {
+      display: grid;
+      align-content: center;
+      gap: 20px;
+      padding: clamp(28px, 5vw, 54px);
+    }
+
+    .location-info h2 {
+      font-size: clamp(2.1rem, 4.8vw, 4.2rem);
+      line-height: 1.02;
+    }
+
+    .location-info p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.82;
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .info-item b {
+      color: var(--wine);
+      font-size: .9rem;
+    }
+
+    .info-item span,
+    .info-item a {
+      color: #433936;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .contact {
+      padding-bottom: 48px;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #261b1b;
+      color: #fffaf6;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-copy {
+      padding: clamp(28px, 5vw, 54px);
+      background:
+        linear-gradient(140deg, rgba(111, 38, 52, .66), rgba(38, 27, 27, .96)),
+        #261b1b;
+    }
+
+    .booking-copy h2 {
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 1;
+    }
+
+    .booking-copy p {
+      max-width: 520px;
+      margin: 22px 0 0;
+      color: rgba(255, 250, 246, .76);
+      line-height: 1.8;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 34px;
+      color: rgba(255, 250, 246, .82);
+    }
+
+    .contact-list > a,
+    .contact-list > span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 14px;
+      padding: clamp(24px, 5vw, 48px);
+      background: var(--porcelain);
+      color: var(--ink);
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: #4c413d;
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(34, 25, 24, .15);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(111, 38, 52, .5);
+      box-shadow: 0 0 0 4px rgba(111, 38, 52, .08);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .submit {
+      min-height: 52px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--wine), #b86f76);
+      color: #fffaf6;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+      box-shadow: 0 14px 28px rgba(111, 38, 52, .2);
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(111, 38, 52, .24);
+    }
+
+    .submit:disabled {
+      cursor: wait;
+      opacity: .72;
+      transform: none;
+    }
+
+    .form-status {
+      min-height: 24px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .form-status.success {
+      color: #49704b;
+    }
+
+    .form-status.error {
+      color: var(--wine);
+    }
+
+    footer {
+      padding: 26px 0 38px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav,
+      .top-actions .cta {
+        display: none;
+      }
+
+      .menu-button {
+        display: grid;
+      }
+
+      .nav.open {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: grid;
+        justify-content: stretch;
+        gap: 0;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, .6);
+        border-radius: 22px;
+        background: rgba(255, 253, 249, .94);
+        box-shadow: var(--shadow);
+      }
+
+      .nav.open a {
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+
+      .hero {
+        min-height: 92svh;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(180deg, rgba(251, 247, 241, .94) 0%, rgba(251, 247, 241, .72) 48%, rgba(251, 247, 241, .96) 100%),
+          url("assets/floral-atelier-hero.png") 58% center / cover no-repeat;
+      }
+
+      .hero-layout,
+      .section-head,
+      .atelier-grid,
+      .shop-gallery,
+      .booking,
+      .location-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        justify-self: start;
+        width: min(100%, 420px);
+      }
+
+      .collections {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process,
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+
+      .studio-frame {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .shell {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .topbar {
+        top: 10px;
+        width: calc(100% - 20px);
+        padding: 8px;
+      }
+
+      .brand {
+        font-size: .88rem;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .hero {
+        padding-top: 104px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 18vw, 4.8rem);
+      }
+
+      .hero-copy {
+        line-height: 1.72;
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .collections,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-card {
+        min-height: 390px;
+      }
+
+      .carousel {
+        min-height: 500px;
+      }
+
+      .hero-actions .cta,
+      .hero-actions .ghost {
+        width: 100%;
+      }
+
+      .footer-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="花·霖 首页">
+      <span class="brand-mark">✦</span>
+      <span>花·霖</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#store">店内环境</a>
+      <a href="#collections">花礼系列</a>
+      <a href="#atelier">花艺工坊</a>
+      <a href="#process">订制流程</a>
+      <a href="#location">门店位置</a>
+      <a href="#contact">预约咨询</a>
+    </nav>
+    <div class="top-actions">
+      <a class="cta" href="#contact">预约订花</a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="打开菜单" aria-controls="nav" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-layout">
+        <div>
+          <p class="eyebrow reveal">Qingdao Floral Atelier</p>
+          <h1 class="reveal">让花成为空间里的高级语言</h1>
+          <p class="hero-copy reveal">花·霖为日常花礼、婚礼宴会、品牌陈列与私宅空间提供高级花艺订制。每一束花都以季节花材、色彩秩序与细腻手工完成。</p>
+          <div class="hero-actions reveal">
+            <a class="cta" href="#contact">开始订制</a>
+            <a class="ghost" href="#collections">浏览花礼</a>
+          </div>
+        </div>
+        <aside class="hero-panel reveal" aria-label="花店亮点">
+          <strong>本周花材</strong>
+          <div class="metric-grid">
+            <div class="metric">
+              <b>36h</b>
+              <span>鲜花冷链到店后完成精选与醒花</span>
+            </div>
+            <div class="metric">
+              <b>4</b>
+              <span>婚礼、商务、私宅、日常花礼方向</span>
+            </div>
+            <div class="metric">
+              <b>12+</b>
+              <span>可选高级花材与进口叶材组合</span>
+            </div>
+            <div class="metric">
+              <b>1:1</b>
+              <span>花艺师根据场景做专属配色</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="store">
+      <div class="shell shop-gallery">
+        <div class="carousel reveal" aria-label="店内环境轮播">
+          <div class="carousel-track" id="carouselTrack">
+            <article class="carousel-slide" style="--slide-image: url('assets/shop-entrance.png')">
+              <small>Entrance</small>
+              <h3>海岸感入口展示区</h3>
+              <p>蓝白花材、玻璃门与浅色石材构成第一眼的清爽感，让门店从入口就带着青岛海岸的明亮气质。</p>
+            </article>
+            <article class="carousel-slide" style="--slide-image: url('assets/shop-worktable.png')">
+              <small>Atelier</small>
+              <h3>明亮花艺工作台</h3>
+              <p>珊瑚、黄色、薰衣草紫与新鲜绿叶在这里完成修剪、配色和包装，展现花艺制作的真实过程。</p>
+            </article>
+            <article class="carousel-slide" style="--slide-image: url('assets/shop-cooler.png')">
+              <small>Fresh Room</small>
+              <h3>冷色系花材保鲜区</h3>
+              <p>鸢尾、绣球、百合与兰花按色块陈列，冷藏环境保证花材在设计前保持稳定状态。</p>
+            </article>
+            <article class="carousel-slide" style="--slide-image: url('assets/shop-consultation.png')">
+              <small>Consultation</small>
+              <h3>暖铜色咨询包装区</h3>
+              <p>店主会在这里和客人确认收花人、预算、色调与卡片内容，也用于婚礼和空间花艺方案沟通。</p>
+            </article>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" id="carouselDots" aria-label="轮播分页"></div>
+            <div class="carousel-arrows">
+              <button class="carousel-button" type="button" id="prevSlide" aria-label="上一张">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="carousel-button" type="button" id="nextSlide" aria-label="下一张">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-copy reveal">
+          <p class="eyebrow">Store Tour</p>
+          <h2>先看见门店，再挑选一束花</h2>
+          <p>店内空间围绕入口展示、现场制作、冷藏保鲜与咨询包装展开。每个区域都使用不同花材和色调，让顾客能直观看到花店的专业流程与审美层次。</p>
+          <div class="gallery-points">
+            <span>入口展示区呈现清爽的青岛海岸感</span>
+            <span>主工作台展示多彩花材与制作过程</span>
+            <span>冷藏区强调新鲜度和花材储备</span>
+            <span>咨询区用于定制花礼、婚礼与空间花艺</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="collections">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>精选花礼系列</h2>
+          <p>从一束体面的祝贺花，到一场完整的品牌晚宴，我们用克制的色彩、丰盈的层次和可持续包装，让每份心意都显得准确而珍贵。</p>
+        </div>
+        <div class="collections">
+          <article class="collection-card reveal">
+            <div class="collection-image">
+              <img src="assets/collection-signature.png" alt="法式花束高级花礼场景">
+            </div>
+            <div class="collection-content">
+              <small>Signature</small>
+              <h3>法式花束</h3>
+              <p>花园玫瑰、芍药、香豌豆与落新妇，柔粉与奶油色适合纪念日和温柔告白。</p>
+            </div>
+          </article>
+          <article class="collection-card reveal">
+            <div class="collection-image">
+              <img src="assets/collection-event.png" alt="宴会桌花与品牌晚宴花艺">
+            </div>
+            <div class="collection-content">
+              <small>Event</small>
+              <h3>宴会花艺</h3>
+              <p>大丽花、花烛、马蹄莲与深色玫瑰，适合品牌晚宴和更有戏剧感的宴会桌花。</p>
+            </div>
+          </article>
+          <article class="collection-card reveal">
+            <div class="collection-image">
+              <img src="assets/collection-interior.png" alt="酒店与买手店空间花艺陈列">
+            </div>
+            <div class="collection-content">
+              <small>Interior</small>
+              <h3>空间陈列</h3>
+              <p>白色蝴蝶兰、绿色兰花、龟背叶与枝条，打造酒店、展厅和商业空间的垂直焦点。</p>
+            </div>
+          </article>
+          <article class="collection-card reveal">
+            <div class="collection-image">
+              <img src="assets/collection-subscription.png" alt="周花订阅居家或办公室花瓶布置">
+            </div>
+            <div class="collection-content">
+              <small>Subscription</small>
+              <h3>周花订阅</h3>
+              <p>黄郁金香、珊瑚毛茛、蓝紫飞燕草与香草绿叶，让办公室和餐桌每周焕新。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="atelier" id="atelier">
+      <div class="shell atelier-grid">
+        <div class="studio-frame reveal" aria-label="高级花艺工作室"></div>
+        <div class="atelier-copy">
+          <p class="eyebrow reveal">Atelier Standard</p>
+          <h2 class="reveal">每一处细节，都先服务于花的呼吸感</h2>
+          <p class="lede reveal">我们不追求堆叠，而是把花材的线条、留白、香气与触感放在同一个秩序里。花束在交付前会完成保水、包装、卡片与拍照确认，确保送达时仍保持最佳状态。</p>
+          <div class="feature-list">
+            <div class="feature reveal">
+              <b>季节花材策展</b>
+              <span>根据当周花市与进口花材状态调整方案，让高级感来自真实鲜活。</span>
+            </div>
+            <div class="feature reveal">
+              <b>场景化色彩方案</b>
+              <span>可围绕品牌色、空间材质、服装与宴会主题进行专属配色。</span>
+            </div>
+            <div class="feature reveal">
+              <b>可持续包装</b>
+              <span>使用花艺纸、亚麻缎带与可回收保水材料，减少不必要装饰。</span>
+            </div>
+            <div class="feature reveal">
+              <b>同城精致配送</b>
+              <span>专人配送与交付提醒，重要花礼支持定时送达与现场布置。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>订制流程</h2>
+          <p>我们把沟通做得轻巧，但把执行做得精密。你只需要说清场景、预算与收花人的气质，余下交给花艺师完成。</p>
+        </div>
+        <div class="process">
+          <article class="step reveal">
+            <span class="step-number">01</span>
+            <h3>沟通场景</h3>
+            <p>确认用途、时间、地址、预算与偏好色系，重要订单可提供参考图。</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-number">02</span>
+            <h3>花材设计</h3>
+            <p>花艺师根据季节状态和视觉气质完成花材组合、包装与卡片方案。</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-number">03</span>
+            <h3>交付确认</h3>
+            <p>出店前拍照确认，安排同城配送、现场布置或门店自取。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="location">
+      <div class="shell location-card">
+        <div class="location-visual reveal" aria-label="青岛崂山区松岭路位置示意图">
+          <div class="location-pin">
+            <b>花·霖青岛店</b>
+            <span>山东省青岛市崂山区松岭路</span>
+          </div>
+        </div>
+        <div class="location-info reveal">
+          <p class="eyebrow">Location</p>
+          <h2>靠近山海之间的花艺工作室</h2>
+          <p>门店位于青岛市崂山区松岭路，适合周边高校、办公区、私宅和品牌活动的日常花礼与场景花艺配送。</p>
+          <div class="info-grid">
+            <div class="info-item">
+              <b>店主</b>
+              <span>陆某人</span>
+            </div>
+            <div class="info-item">
+              <b>电话</b>
+              <a href="tel:+8618178733346">18178733346</a>
+            </div>
+            <div class="info-item">
+              <b>邮箱</b>
+              <a href="mailto:lujianlin2006@gmail.com">lujianlin2006@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="shell booking">
+        <div class="booking-copy">
+          <p class="eyebrow">Private Order</p>
+          <h2>预约一束真正适合当下的花</h2>
+          <p>提交需求后，店内工作人员会在营业时间内联系你确认细节。普通花束建议提前 24 小时预约，婚礼与大型活动建议提前 2-4 周预约。</p>
+          <div class="contact-list">
+            <a href="tel:+8618178733346">
+              <span>咨询电话</span>
+              <span>19254330714</span>
+            </a>
+            <a href="mailto:lujianlin2006@gmail.com">
+              <span>营业时间</span>
+              <span>每周7:00—22:00</span>
+            </a>
+            <span>
+              <span>店铺地址</span>
+              <span>山东省青岛市崂山区松岭路</span>
+            </span>
+          </div>
+        </div>
+        <form class="booking-form" id="bookingForm" action="https://formspree.io/f/xaqzrrbd" method="POST">
+          <input type="hidden" name="_subject" value="花·霖新预约">
+          <div class="form-row">
+            <label>
+              姓名
+              <input name="name" placeholder="请输入姓名" required>
+            </label>
+            <label>
+              电话
+              <input name="phone" placeholder="请输入联系方式" required>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              服务类型
+              <select name="service">
+                <option>日常花束</option>
+                <option>婚礼宴会</option>
+                <option>商业空间陈列</option>
+                <option>周花订阅</option>
+              </select>
+            </label>
+            <label>
+              预算范围
+              <select name="budget">
+                <option>¥20 - ¥200</option>
+                <option>¥200 - ¥1,000</option>
+                <option>¥1,000 - ¥2,000</option>
+                <option>¥2,000 以上</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            需求说明
+            <textarea name="message" placeholder="请告诉我们使用场景、偏好颜色、送达日期或特殊要求"></textarea>
+          </label>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+          <button class="submit" type="submit">提交预约</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span>© 2026 花·霖 Floral Atelier</span>
+      <span>高级花艺 · 宴会设计 · 空间陈列</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector("#menuButton");
+    const nav = document.querySelector("#nav");
+    const form = document.querySelector("#bookingForm");
+    const formStatus = document.querySelector("#formStatus");
+    const carouselTrack = document.querySelector("#carouselTrack");
+    const carouselDots = document.querySelector("#carouselDots");
+    const slides = Array.from(document.querySelectorAll(".carousel-slide"));
+    const prevSlide = document.querySelector("#prevSlide");
+    const nextSlide = document.querySelector("#nextSlide");
+    let activeSlide = 0;
+    let carouselTimer;
+
+    menuButton?.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+
+    const renderCarousel = () => {
+      if (!carouselTrack || !carouselDots || slides.length === 0) return;
+      carouselTrack.style.transform = `translateX(-${activeSlide * 100}%)`;
+      carouselDots.querySelectorAll(".carousel-dot").forEach((dot, index) => {
+        dot.classList.toggle("active", index === activeSlide);
+        dot.setAttribute("aria-current", index === activeSlide ? "true" : "false");
+      });
+    };
+
+    const goToSlide = (index) => {
+      activeSlide = (index + slides.length) % slides.length;
+      renderCarousel();
+    };
+
+    const startCarousel = () => {
+      window.clearInterval(carouselTimer);
+      carouselTimer = window.setInterval(() => goToSlide(activeSlide + 1), 4600);
+    };
+
+    if (carouselDots && slides.length > 0) {
+      slides.forEach((_, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot";
+        dot.setAttribute("aria-label", `查看第 ${index + 1} 张店内环境图`);
+        dot.addEventListener("click", () => {
+          goToSlide(index);
+          startCarousel();
+        });
+        carouselDots.appendChild(dot);
+      });
+      prevSlide?.addEventListener("click", () => {
+        goToSlide(activeSlide - 1);
+        startCarousel();
+      });
+      nextSlide?.addEventListener("click", () => {
+        goToSlide(activeSlide + 1);
+        startCarousel();
+      });
+      renderCarousel();
+      startCarousel();
+    }
+
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector(".submit");
+      button.disabled = true;
+      button.textContent = "正在提交...";
+      formStatus.textContent = "";
+      formStatus.className = "form-status";
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("Formspree submission failed");
+        }
+
+        formStatus.textContent = "预约已发送，我们会尽快联系你。";
+        formStatus.className = "form-status success";
+        form.reset();
+      } catch (error) {
+        formStatus.textContent = "提交失败，请稍后重试，或直接拨打页面中的咨询电话。";
+        formStatus.className = "form-status error";
+      } finally {
+        button.disabled = false;
+        button.textContent = "提交预约";
+      }
+    });
+  </script>
+</body>
+</html>
